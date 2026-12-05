@@ -5393,94 +5393,94 @@ CREATE TABLE Infrastructure (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 START TRANSACTION;
-INSERT INTO Border VALUES (1,'ABW','F','F');
-INSERT INTO Border VALUES (2,'AFG','T','T');
-INSERT INTO Border VALUES (3,'AGO','T','F');
-INSERT INTO Border VALUES (4,'AIA','F','F');
-INSERT INTO Border VALUES (5,'ALB','T','F');
-INSERT INTO Border VALUES (6,'AND','T','T');
-INSERT INTO Border VALUES (7,'ARE','T','F');
-INSERT INTO Border VALUES (8,'ARG','T','F');
-INSERT INTO Border VALUES (9,'ARM','T','T');
-INSERT INTO Border VALUES (10,'ASM','F','F');
-INSERT INTO Border VALUES (11,'ATG','F','F');
-INSERT INTO Border VALUES (12,'AUS','F','F');
-INSERT INTO Border VALUES (13,'AUT','T','T');
-INSERT INTO Border VALUES (14,'AZE','T','T');
-INSERT INTO Border VALUES (15,'BDI','T','T');
-INSERT INTO Border VALUES (16,'BEL','T','F');
-INSERT INTO Border VALUES (17,'BEN','T','F');
-INSERT INTO Border VALUES (18,'BFA','T','T');
-INSERT INTO Border VALUES (19,'BGD','T','F');
-INSERT INTO Border VALUES (20,'BGR','T','F');
+INSERT INTO Infrastructure VALUES ('ABW',97.2,100.0,96.7);
+INSERT INTO Infrastructure VALUES ('AFG',24.4,87.8,30.6);
+INSERT INTO Infrastructure VALUES ('AGO',40.7,55.5,98.2);
+INSERT INTO Infrastructure VALUES ('AIA',81.6,100.0,97.5);
+INSERT INTO Infrastructure VALUES ('ALB',89.4,100.0,70.8);
+INSERT INTO Infrastructure VALUES ('AND',94.4,100.0,90.6);
+INSERT INTO Infrastructure VALUES ('ARE',99.0,100.0,100.0);
+INSERT INTO Infrastructure VALUES ('ARG',91.1,98.4,57.2);
+INSERT INTO Infrastructure VALUES ('ARM',83.4,100.0,82.1);
+INSERT INTO Infrastructure VALUES ('ASM',50.3,100.0,90.5);
+INSERT INTO Infrastructure VALUES ('ATG',72.7,100.0,98.9);
+INSERT INTO Infrastructure VALUES ('AUS',96.1,100.0,100.0);
+INSERT INTO Infrastructure VALUES ('AUT',95.6,100.0,98.9);
+INSERT INTO Infrastructure VALUES ('AZE',90.8,100.0,57.8);
+INSERT INTO Infrastructure VALUES ('BDI',9.9,20.1,62.2);
+INSERT INTO Infrastructure VALUES ('BEL',96.9,100.0,99.6);
+INSERT INTO Infrastructure VALUES ('BEN',34.0,59.0,17.7);
+INSERT INTO Infrastructure VALUES ('BFA',28.3,34.0,47.2);
+INSERT INTO Infrastructure VALUES ('BGD',53.4,99.5,59.1);
+INSERT INTO Infrastructure VALUES ('BGR',89.8,100.0,96.2);
 COMMIT;
 
-DROP TABLE IF EXISTS Currency;
-CREATE TABLE Currency(
+DROP TABLE IF EXISTS Housing;
+CREATE TABLE Housing(
   CountryCode CHAR(3) NOT NULL DEFAULT '',
-  CurrencyCode CHAR(3) NOT NULL DEFAULT '',
-  CurrencyName VARCHAR(20) NOT NULL DEFAULT '',
-  IntroductionYear SMALLINT DEFAULT NULL,
-  CONSTRAINT FKCurrencyCountry
+  UrbanPopulation FLOAT(4,1) DEFAULT NULL,
+  RuralPopulation FLOAT(4,1) DEFAULT NULL,
+  AccessToAdequateHousing FLOAT(2,1) DEFAULT NULL,
+  CONSTRAINT FKHousingCountry
     FOREIGN KEY (CountryCode)
     REFERENCES Country(Code),
-  PRIMARY KEY (CountryCode, CurrencyCode)
+  PRIMARY KEY (CountryCode)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 START TRANSACTION;
-INSERT INTO Currency VALUES ('ABW','AWG','Aruban Florin', 1986);
-INSERT INTO Currency VALUES ('AFG','AFN','Afghani', 1923);
-INSERT INTO Currency VALUES ('AGO','AOA','Angolan Kwanza', 1977);
-INSERT INTO Currency VALUES ('AIA','XCD','East Caribbean Dollar', 1965);
-INSERT INTO Currency VALUES ('ALB','ALL','Lek', 1926);
-INSERT INTO Currency VALUES ('AND','EUR','Euro', 2015);
-INSERT INTO Currency VALUES ('ARE','AED','Emirati Dirham', 1973);
-INSERT INTO Currency VALUES ('ARG','ARS','Argentine Peso', 1992);
-INSERT INTO Currency VALUES ('ARM','AMD','Armenian Dram', 1993);
-INSERT INTO Currency VALUES ('ASM','USD','United States Dollar', 1952);
-INSERT INTO Currency VALUES ('ATG','XCD','East Caribbean Dollar', 1965);
-INSERT INTO Currency VALUES ('AUS','AUD','Australian Dollar', 1966);
-INSERT INTO Currency VALUES ('AUT','EUR','Euro', 2002);
-INSERT INTO Currency VALUES ('AZE','AZN','Azerbaijani Manat', 2006);
-INSERT INTO Currency VALUES ('BDI','BIF','Burundian Franc', 1964);
-INSERT INTO Currency VALUES ('BEL','EUR','Euro', 2002);
-INSERT INTO Currency VALUES ('BEN','XOF','West African CFA Franc', 1945);
-INSERT INTO Currency VALUES ('BFA','XOF','West African CFA Franc', 1945);
-INSERT INTO Currency VALUES ('BGD','BDT','Taka', 1972);
-INSERT INTO Currency VALUES ('BGR','EUR','Euro', 2026);
+INSERT INTO Housing VALUES ('DZA',76.4,23.6,0.7);
+INSERT INTO Housing VALUES ('BLR',79.8,20.2,0.5);
+INSERT INTO Housing VALUES ('BOL',71.9,28.1,0.9);
+INSERT INTO Housing VALUES ('BRA',88.5,11.5,0.5);
+INSERT INTO Housing VALUES ('ALB',59.2,40.8,0.8);
+INSERT INTO Housing VALUES ('CMR',55.9,44.1,0.1);
+INSERT INTO Housing VALUES ('ARE',86.1,13.9,1.9);
+INSERT INTO Housing VALUES ('ARG',92.4,7.6,0.1);
+INSERT INTO Housing VALUES ('ARM',66.0,34.0,0.3);
+INSERT INTO Housing VALUES ('CAN',83.1,16.9,1.1);
+INSERT INTO Housing VALUES ('CHL',89.4,10.6,0.8);
+INSERT INTO Housing VALUES ('AUS',87.8,87.8,1.4);
+INSERT INTO Housing VALUES ('AUT',70.0,30.0,1.2);
+INSERT INTO Housing VALUES ('AZE',58.7,41.3,0.6);
+INSERT INTO Housing VALUES ('CHN',66.8,33.2,0.5);
+INSERT INTO Housing VALUES ('BEL',87.7,12.3,2.1);
+INSERT INTO Housing VALUES ('COL',79.1,20.9,0.4);
+INSERT INTO Housing VALUES ('HRV',58.1,41.9,1.0);
+INSERT INTO Housing VALUES ('BGD',33.8,66.2,0.7);
+INSERT INTO Housing VALUES ('RWA',aaa,bbb,yyy);
 COMMIT;
 
-DROP TABLE IF EXISTS Timezone;
-CREATE TABLE Timezone (
+DROP TABLE IF EXISTS FoodInsecurity;
+CREATE TABLE FoodInsecurity (
   CountryCode CHAR(3) NOT NULL DEFAULT '',
-  TimezoneOffset CHAR(9) NOT NULL DEFAULT '',
-  DoesDayLightSavings ENUM('T','F') NOT NULL DEFAULT 'F',
-  DaylightOffset CHAR(9) DEFAULT NULL,
-  CONSTRAINT FKTimezoneCountry
+  UndernourishmentRate FLOAT(4,1) DEFAULT NULL,
+  FoodInsecurityRate FLOAT(4,1) DEFAULT NULL,
+  CONSTRAINT FKFoodInsecurityCountry
     FOREIGN KEY (CountryCode)
     REFERENCES Country(Code),
-  PRIMARY KEY (CountryCode, TimezoneOffset)
+  PRIMARY KEY (CountryCode)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 START TRANSACTION;
-INSERT INTO Timezone VALUES ('ABW','UTC−04:00','F', NULL);
-INSERT INTO Timezone VALUES ('AFG','UTC+04:30','F', NULL);
-INSERT INTO Timezone VALUES ('AGO','UTC+01:00','F', NULL);
-INSERT INTO Timezone VALUES ('AIA','UTC−04:00','F', NULL);
-INSERT INTO Timezone VALUES ('ALB','UTC+01:00','T', 'UTC+02:00');
-INSERT INTO Timezone VALUES ('AND','UTC+01:00','T', 'UTC+02:00');
-INSERT INTO Timezone VALUES ('ARE','UTC+04:00','F', NULL);
-INSERT INTO Timezone VALUES ('ARG','UTC−03:00','F', NULL);
-INSERT INTO Timezone VALUES ('ARM','UTC+04:00','F', NULL);
-INSERT INTO Timezone VALUES ('ASM','UTC−11:00','F', NULL);
-INSERT INTO Timezone VALUES ('ATG','UTC−04:00','F', NULL);
-INSERT INTO Timezone VALUES ('AUT','UTC+01:00','T', 'UTC+02:00');
-INSERT INTO Timezone VALUES ('AZE','UTC+04:00','F', NULL);
-INSERT INTO Timezone VALUES ('BDI','UTC+02:00','F', NULL);
-INSERT INTO Timezone VALUES ('BEL','UTC+01:00','T', 'UTC+02:00');
-INSERT INTO Timezone VALUES ('BEN','UTC+01:00','F', NULL);
-INSERT INTO Timezone VALUES ('BFA','UTC+00:00','F', NULL);
-INSERT INTO Timezone VALUES ('BGD','UTC+06:00','F', NULL);
-INSERT INTO Timezone VALUES ('BGR','UTC+02:00','T', 'UTC+03:00');
-INSERT INTO Timezone VALUES ('BHR','UTC+03:00','F', NULL);
+INSERT INTO FoodInsecurity VALUES ('HTI',51.4,83.5);
+INSERT INTO FoodInsecurity VALUES ('AFG',27.8,77.8);
+INSERT INTO FoodInsecurity VALUES ('AGO',17.4,75.4);
+INSERT INTO FoodInsecurity VALUES ('MDG',41.8,61.1);
+INSERT INTO FoodInsecurity VALUES ('ALB',5.6,31.8);
+INSERT INTO FoodInsecurity VALUES ('ZMB',41.0,45.8);
+INSERT INTO FoodInsecurity VALUES ('ARE',2.5,4.2);
+INSERT INTO FoodInsecurity VALUES ('ARG',2.8,31.7);
+INSERT INTO FoodInsecurity VALUES ('ARM',2.5,7.1);
+INSERT INTO FoodInsecurity VALUES ('KEN',34.9,71.7);
+INSERT INTO FoodInsecurity VALUES ('TCD',33.6,65.0);
+INSERT INTO FoodInsecurity VALUES ('AUS',2.5,15.1);
+INSERT INTO FoodInsecurity VALUES ('AUT',2.5,4.4);
+INSERT INTO FoodInsecurity VALUES ('AZE',2.5,14.6);
+INSERT INTO FoodInsecurity VALUES ('NGA',22.2,76.5);
+INSERT INTO FoodInsecurity VALUES ('BEL',2.5,9.3);
+INSERT INTO FoodInsecurity VALUES ('BEN',11.1,65.6);
+INSERT INTO FoodInsecurity VALUES ('BFA',11.7,41.2);
+INSERT INTO FoodInsecurity VALUES ('BGD',8.2,26.2);
+INSERT INTO FoodInsecurity VALUES ('BGR',2.5,10.5);
+INSERT INTO FoodInsecurity VALUES ('MWI',24.5,81.6);
 COMMIT;
