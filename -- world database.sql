@@ -4118,18 +4118,8 @@ CREATE TABLE Country (
   HeadOfState CHAR(60) DEFAULT NULL,
   Capital INT(11) DEFAULT NULL,
   Code2 CHAR(2) NOT NULL DEFAULT '',
-  CONSTRAINT FKCountryCapital
-    FOREIGN KEY (Capital)
-    REFERENCES City(ID),
   PRIMARY KEY  (Code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-------------
-ALTER TABLE City
-  ADD CONSTRAINT FKCityCountry
-  FOREIGN KEY (CountryCode)
-REFERENCES Country(Code);
-------------
 
 START TRANSACTION;
 INSERT INTO Country VALUES ('ABW','Aruba','North America','Caribbean',193.00,NULL,103000,78.4,828.00,793.00,'Aruba','Nonmetropolitan Territory of The Netherlands','Beatrix',129,'AW');
@@ -4381,9 +4371,6 @@ CREATE TABLE CountryLanguage (
   Language CHAR(30) NOT NULL DEFAULT '',
   IsOfficial ENUM('T','F') NOT NULL DEFAULT 'F',
   Percentage FLOAT(4,1) NOT NULL DEFAULT '0.0',
-  CONSTRAINT FKLanguageCountryCode
-  	FOREIGN KEY (CountryCode)
-    REFERENCES Country(Code),
   PRIMARY KEY  (CountryCode,Language)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -5374,12 +5361,6 @@ INSERT INTO CountryLanguage VALUES ('RUS','Belorussian','F',0.3);
 INSERT INTO CountryLanguage VALUES ('USA','Portuguese','F',0.2);
 COMMIT;
 
-
-
-----------------------------------------------------------------------------------------------
-
-
-
 DROP TABLE IF EXISTS Infrastructure;
 CREATE TABLE Infrastructure (
   CountryCode CHAR(3) NOT NULL DEFAULT '',
@@ -5439,7 +5420,7 @@ INSERT INTO Housing VALUES ('ARG',92.4,7.6,0.1);
 INSERT INTO Housing VALUES ('ARM',66.0,34.0,0.3);
 INSERT INTO Housing VALUES ('CAN',83.1,16.9,1.1);
 INSERT INTO Housing VALUES ('CHL',89.4,10.6,0.8);
-INSERT INTO Housing VALUES ('AUS',87.8,87.8,1.4);
+INSERT INTO Housing VALUES ('AUS',87.8,12.2,1.4);
 INSERT INTO Housing VALUES ('AUT',70.0,30.0,1.2);
 INSERT INTO Housing VALUES ('AZE',58.7,41.3,0.6);
 INSERT INTO Housing VALUES ('CHN',66.8,33.2,0.5);
