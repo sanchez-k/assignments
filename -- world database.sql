@@ -7,6 +7,26 @@ USE world;
 
 -- City table
 
+DROP TABLE IF EXISTS Country;
+CREATE TABLE Country (
+  Code CHAR(3) NOT NULL DEFAULT '',
+  Name CHAR(52) NOT NULL DEFAULT '',
+  Continent ENUM('Asia','Europe','North America','Africa','Oceania','Antarctica','South America') NOT NULL default 'Asia',
+  Region CHAR(26) NOT NULL DEFAULT '',
+  SurfaceArea FLOAT(10,2) NOT NULL DEFAULT '0.00',
+  IndepYear SMALLINT(6) DEFAULT NULL,
+  Population INT(11) DEFAULT NULL,
+  LifeExpectancy FLOAT(3,1) DEFAULT NULL,
+  GNP FLOAT(10,2) DEFAULT NULL,
+  GNPOld FLOAT(10,2) DEFAULT NULL,
+  LocalName CHAR(45) NOT NULL DEFAULT '',
+  GovernmentForm CHAR(45) NOT NULL DEFAULT '',
+  HeadOfState CHAR(60) DEFAULT NULL,
+  Capital INT(11) DEFAULT NULL,
+  Code2 CHAR(2) NOT NULL DEFAULT '',
+  PRIMARY KEY  (Code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 DROP TABLE IF EXISTS City;
 CREATE TABLE City (
   ID INT(11) NOT NULL auto_increment,
@@ -14,8 +34,16 @@ CREATE TABLE City (
   CountryCode CHAR(3) NOT NULL DEFAULT '',
   District CHAR(20) NOT NULL DEFAULT '',
   Population INT(11) DEFAULT NULL,
+  CONSTRAINT FKCityCountryCode
+  	FOREIGN KEY (CountryCode)
+    REFERENCES Country(Code),
   PRIMARY KEY (ID)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+ALTER TABLE Country
+ADD CONSTRAINT FKCountryCapital
+  FOREIGN KEY (Capital)
+  REFERENCES City(ID);
 
 START TRANSACTION;
 INSERT INTO City VALUES (1,'Kabul','AFG','Kabol',1780000);
@@ -4101,25 +4129,7 @@ COMMIT;
 
 -- Country table
 
-DROP TABLE IF EXISTS Country;
-CREATE TABLE Country (
-  Code CHAR(3) NOT NULL DEFAULT '',
-  Name CHAR(52) NOT NULL DEFAULT '',
-  Continent ENUM('Asia','Europe','North America','Africa','Oceania','Antarctica','South America') NOT NULL default 'Asia',
-  Region CHAR(26) NOT NULL DEFAULT '',
-  SurfaceArea FLOAT(10,2) NOT NULL DEFAULT '0.00',
-  IndepYear SMALLINT(6) DEFAULT NULL,
-  Population INT(11) DEFAULT NULL,
-  LifeExpectancy FLOAT(3,1) DEFAULT NULL,
-  GNP FLOAT(10,2) DEFAULT NULL,
-  GNPOld FLOAT(10,2) DEFAULT NULL,
-  LocalName CHAR(45) NOT NULL DEFAULT '',
-  GovernmentForm CHAR(45) NOT NULL DEFAULT '',
-  HeadOfState CHAR(60) DEFAULT NULL,
-  Capital INT(11) DEFAULT NULL,
-  Code2 CHAR(2) NOT NULL DEFAULT '',
-  PRIMARY KEY  (Code)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+-- moved to the top
 
 START TRANSACTION;
 INSERT INTO Country VALUES ('ABW','Aruba','North America','Caribbean',193.00,NULL,103000,78.4,828.00,793.00,'Aruba','Nonmetropolitan Territory of The Netherlands','Beatrix',129,'AW');
@@ -5474,8 +5484,8 @@ CREATE TABLE Education (
   GovExpenditure FLOAT(5,2) DEFAULT NULL,
   LiteracyRateForAges15AndUp FLOAT(5,2) DEFAULT NULL,
   StudentTeacherRatio FLOAT(4,2) DEFAULT NULL,
-  CONSTRAINT FKEducationCountry
-    FOREIGN KEY (CountryCode)
+  CONSTRAINT FKLanguageCountryCode
+  	FOREIGN KEY (CountryCode)
     REFERENCES Country(Code),
   PRIMARY KEY (CountryCode)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
